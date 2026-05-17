@@ -19,7 +19,7 @@ source "$CONFIG_FILE"
 
 : "${HTTPNET_API_TOKEN:?ERROR: HTTPNET_API_TOKEN not set in $CONFIG_FILE}"
 
-API_BASE="https://partner.http.net/api/dns/v1/jsonxml"
+API_BASE="https://partner.http.net/api/dns/v1/json"
 RECORD_ID_FILE="/tmp/certbot-httpnet-${CERTBOT_DOMAIN//\*/_}.id"
 
 if [[ ! -f "$RECORD_ID_FILE" ]]; then

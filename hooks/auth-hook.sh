@@ -24,7 +24,7 @@ source "$CONFIG_FILE"
 : "${HTTPNET_ZONE_ID:?ERROR: HTTPNET_ZONE_ID not set in $CONFIG_FILE}"
 
 DNS_PROPAGATION_SLEEP="${DNS_PROPAGATION_SLEEP:-60}"
-API_BASE="https://partner.http.net/api/dns/v1/jsonxml"
+API_BASE="https://partner.http.net/api/dns/v1/json"
 TXT_NAME="_acme-challenge.${CERTBOT_DOMAIN}"
 # Store record ID per domain so parallel renewals don't conflict
 RECORD_ID_FILE="/tmp/certbot-httpnet-${CERTBOT_DOMAIN//\*/_}.id"
