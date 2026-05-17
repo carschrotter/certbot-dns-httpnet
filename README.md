@@ -38,9 +38,18 @@ chmod +x hooks/auth-hook.py hooks/cleanup-hook.py
 ### 1. Get your API key
 
 Log in to [partner.http.net](https://partner.http.net) and navigate to  
-**Account → API keys**. Create a new key with at minimum:
-- DNS-Service → Zonen: Anzeigen ✓
-- DNS-Service → Zonen: Bearbeiten ✓
+**Account → API keys**. Create a new key and enable exactly these permissions:
+
+| Category | Permission | Required |
+|---|---|---|
+| DNS-Service → Zonen | Anzeigen | ✓ |
+| DNS-Service → Zonen | Bearbeiten | ✓ |
+
+All other permissions can remain disabled. The key needs read access to look up  
+the zone ID and write access to add/remove the TXT validation record.
+
+> **Security:** Restrict the key to DNS permissions only — it does not need  
+> access to domains, contracts, or account settings.
 
 ### 2. Create config file
 
@@ -75,8 +84,8 @@ certbot certonly \
   --manual-auth-hook /etc/letsencrypt/hooks/auth-hook.py \
   --manual-cleanup-hook /etc/letsencrypt/hooks/cleanup-hook.py \
   --preferred-challenges dns \
-  -d "*.bobi.mn-hegenbarth.de" \
-  -d "bobi.mn-hegenbarth.de"
+  -d "*.example.org" \
+  -d "example.org"
 ```
 
 > **Note:** Wildcard certs (`*.example.com`) do **not** cover the bare domain  
@@ -90,7 +99,7 @@ stored in the certificate's renewal configuration. No additional setup needed.
 To verify:
 
 ```bash
-certbot renew --dry-run --cert-name "bobi.mn-hegenbarth.de"
+certbot renew --dry-run --cert-name "example.org"
 ```
 
 ## Configuration reference
@@ -113,6 +122,18 @@ the API or in the http.net portal.
 **Zone blocked error during cleanup**  
 The zone was still in `pending` state. The script waits up to 60 seconds  
 automatically. If it still fails, run the cleanup hook again manually.
+
+## Acknowledgements
+
+- **[acme.sh dns_hostingde](https://github.com/acmesh-official/acme.sh/blob/master/dnsapi/dns_hostingde.sh)**  
+  The reference that revealed the correct `zoneUpdate` API pattern — http.net runs  
+  the same backend as hosting.de, and studying this plugin unlocked the working approach.
+
+- **[Claude](https://claude.ai) (Anthropic)**  
+  AI pair programmer that helped design, debug, and iterate on the hook scripts.
+
+- **[Ollama](https://ollama.com)**  
+  Local AI model runner used during development for offline assistance and code review.
 
 ## License
 
