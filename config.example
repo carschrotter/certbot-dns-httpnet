@@ -2,11 +2,9 @@
 # Copy to /etc/letsencrypt/httpnet.conf and restrict permissions:
 #   chmod 600 /etc/letsencrypt/httpnet.conf
 
-# http.net API key (Kundenportal → API)
-HTTPNET_API_TOKEN="your-api-token-here"
-
-# Numeric zone ID for your domain (see README for how to find it)
-HTTPNET_ZONE_ID="15010100000010"
+# http.net API key (partner.http.net → Account → API keys)
+# Wrap in single quotes — the key likely contains special characters.
+HTTPNET_API_TOKEN='your-api-token-here'
 
 # Seconds to wait after creating the TXT record before certbot checks DNS.
 # Increase if you see validation failures. (default: 60)
